@@ -44,6 +44,21 @@ public class JobRequisitionContactRepository : IJobRequisitionContactRepository
         return jobRequisitionContact;
     }
 
+    public async Task<JobRequisitionContact?> UpdateRoleAsync(Guid id, string userId, ContactRoleType roleType)
+    {
+        var existing = await _context.JobRequisitionContacts
+            .Include(jrc => jrc.Contact)
+            .FirstOrDefaultAsync(jrc =>
+                jrc.Id == id &&
+                jrc.Contact.UserId == userId);
+
+        if (existing is null) return null;
+
+        existing.RoleType = roleType;
+        await _context.SaveChangesAsync();
+        return existing;
+    }
+
     public async Task<bool> DeleteAsync(Guid id, string userId)
     {
         var existing = await _context.JobRequisitionContacts

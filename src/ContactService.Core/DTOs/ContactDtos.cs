@@ -21,6 +21,10 @@ public record AddContactToJobRequest(
     ContactRoleType RoleType
 );
 
+public record UpdateJobRequisitionContactRequest(
+    ContactRoleType RoleType
+);
+
 public record CreateAndAddContactRequest(
     string Name,
     string? Email,

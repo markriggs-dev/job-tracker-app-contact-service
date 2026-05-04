@@ -139,6 +139,13 @@ public class ContactManagementService
         return MapToJobRequisitionContactResponse(createdAssociation);
     }
 
+    public async Task<JobRequisitionContactResponse?> UpdateJobRequisitionContactAsync(
+        Guid id, string userId, UpdateJobRequisitionContactRequest request)
+    {
+        var updated = await _jobRequisitionContactRepository.UpdateRoleAsync(id, userId, request.RoleType);
+        return updated is null ? null : MapToJobRequisitionContactResponse(updated);
+    }
+
     public async Task<bool> RemoveContactFromJobAsync(Guid id, string userId)
     {
         return await _jobRequisitionContactRepository.DeleteAsync(id, userId);

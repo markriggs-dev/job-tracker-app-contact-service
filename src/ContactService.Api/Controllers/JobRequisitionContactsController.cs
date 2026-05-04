@@ -71,6 +71,22 @@ public class JobRequisitionContactsController : ControllerBase
         return Ok(result);
     }
 
+    // PATCH /api/jobs/{jobRequisitionId}/contacts/{id}
+    [HttpPatch("{id:guid}")]
+    public async Task<ActionResult<JobRequisitionContactResponse>> UpdateContact(
+        Guid jobRequisitionId,
+        Guid id,
+        [FromBody] UpdateJobRequisitionContactRequest request)
+    {
+        var userId = GetUserId();
+        var result = await _service.UpdateJobRequisitionContactAsync(id, userId, request);
+
+        if (result is null)
+            return NotFound();
+
+        return Ok(result);
+    }
+
     // DELETE /api/jobs/{jobRequisitionId}/contacts/{id}
     [HttpDelete("{id:guid}")]
     public async Task<IActionResult> RemoveContact(

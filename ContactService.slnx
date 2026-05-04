@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ContactService.Api/ContactService.Api.csproj" />
+    <Project Path="src/ContactService.Core/ContactService.Core.csproj" />
+    <Project Path="src/ContactService.Infrastructure/ContactService.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ContactService.IntegrationTests/ContactService.IntegrationTests.csproj" />
+    <Project Path="tests/ContactService.UnitTests/ContactService.UnitTests.csproj" />
+  </Folder>
+</Solution>
